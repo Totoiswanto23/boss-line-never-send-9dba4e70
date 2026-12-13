@@ -34,6 +34,9 @@ if (!entry.trim()) {
 if (entry.includes("\n")) {
   throw new Error("Entry must be one line");
 }
+if (entry !== entry.trim()) {
+  throw new Error("Entry must not have leading or trailing whitespace");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
